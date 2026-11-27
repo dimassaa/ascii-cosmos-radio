@@ -1,0 +1,236 @@
+:root {
+  --ink: #cfe8db;
+  --dim: #6f8f83;
+  --amber: #e0b64a;
+  --bg: #04060b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  font-family: "DejaVu Sans Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+body {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+
+#sky {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: block;
+  z-index: 0;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.16) 0,
+    rgba(0, 0, 0, 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+}
+
+.vignette {
+  background: radial-gradient(ellipse at 50% 48%, transparent 42%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ---- boot screen ---- */
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(4, 9, 14, 0.72) 0%, rgba(2, 4, 9, 0.92) 70%);
+  backdrop-filter: blur(2px);
+  transition: opacity 0.9s ease;
+  cursor: pointer;
+}
+
+#boot.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot-inner {
+  max-width: 620px;
+  text-align: center;
+  animation: boot-in 1.6s ease both;
+}
+
+@keyframes boot-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.kicker {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--dim);
+  margin-bottom: 6px;
+}
+
+.star {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 1.15;
+  color: #8fd8be;
+  opacity: 0.75;
+  text-shadow: 0 0 12px rgba(90, 255, 200, 0.35);
+}
+
+h1 {
+  margin: 4px 0 14px;
+  font-size: clamp(22px, 4.6vw, 46px);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  line-height: 1.18;
+  color: #eefaf2;
+  text-shadow: 0 0 22px rgba(120, 255, 205, 0.3), 0 0 2px rgba(255, 255, 255, 0.6);
+}
+
+.sub {
+  margin: 0 0 24px;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: #93b8a8;
+}
+
+button {
+  font-family: inherit;
+  color: var(--ink);
+  background: rgba(10, 20, 18, 0.35);
+  border: 1px solid rgba(140, 200, 175, 0.38);
+  padding: 11px 22px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover,
+button:focus-visible {
+  background: rgba(110, 255, 200, 0.09);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(110, 255, 200, 0.18);
+  outline: none;
+}
+
+#bootBtn {
+  color: #d9f5e7;
+  border-color: rgba(150, 230, 195, 0.5);
+  padding: 13px 30px;
+}
+
+.seedline {
+  margin: 22px 0 0;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #748f84;
+}
+
+.seedline span { color: var(--amber); }
+
+.keys {
+  margin: 8px 0 0;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #4f665d;
+}
+
+/* ---- in-page controls ---- */
+
+#controls {
+  position: fixed;
+  transition: opacity 0.4s ease;
+  right: 14px;
+  bottom: 10px;
+  z-index: 8;
+  display: flex;
+  gap: 6px;
+}
+
+#controls button {
+  padding: 6px 10px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #89a99b;
+  background: rgba(4, 8, 14, 0.72);
+  border-color: rgba(130, 180, 160, 0.25);
+}
+
+#controls button:hover,
+#controls button:focus-visible {
+  color: #eafff5;
+  border-color: rgba(160, 230, 200, 0.55);
+}
+
+#controls button.on {
+  color: var(--amber);
+  border-color: rgba(224, 182, 74, 0.45);
+}
+
+#notice {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  z-index: 9;
+  padding: 8px 14px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #f0c96a;
+  background: rgba(10, 8, 4, 0.85);
+  border: 1px solid rgba(240, 201, 106, 0.35);
+}
+
+body.clean #controls { opacity: 0; pointer-events: none; }
+
+@media (max-width: 640px) {
+  .star { display: none; }
+  .keys { font-size: 8px; }
+  h1 { letter-spacing: 0.2em; }
+  #controls {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 8px;
+    gap: 4px;
+  }
+  #controls button {
+    padding: 5px 7px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-height: 640px) {
+  .star, .keys { display: none; }
+  h1 { margin-bottom: 8px; }
+  .sub { margin-bottom: 14px; }
+  .seedline { margin-top: 12px; }
+}
